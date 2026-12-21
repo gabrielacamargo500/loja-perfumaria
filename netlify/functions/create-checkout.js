@@ -30,6 +30,19 @@ const ID_REGEX = /^[a-z0-9-]{1,40}$/;
 const EMAIL_REGEX = /^[^\s@]{1,64}@[^\s@]{1,120}\.[^\s@]{2,}$/;
 const MAX_LINES = 20;
 
+// Converte telefone brasileiro para E.164 (+55DDDNÚMERO) exigido pela InfinitePay.
+// Retorna "" se não for válido (o campo é opcional na InfinitePay).
+function normalizePhoneE164(raw) {
+  const digits = String(raw || "").replace(/\D/g, "");
+  if (digits.length === 10 || digits.length === 11) {
+    return `+55${digits}`;
+  }
+  if ((digits.length === 12 || digits.length === 13) && digits.startsWith("55")) {
+    return `+${digits}`;
+  }
+  return "";
+}
+
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
     return json(405, { error: "Método não permitido." }, { Allow: "POST" });
@@ -88,7 +101,7 @@ exports.handler = async (event) => {
   const c = body.customer && typeof body.customer === "object" ? body.customer : {};
   const nome = clean(c.nome, 80);
   const email = clean(c.email, 120).toLowerCase();
-  const telefone = clean(c.telefone, 24).replace(/[^\d+\-() ]/g, "");
+  const telefone = normalizePhoneE164(c.telefone);
   const endereco = clean(c.endereco, 140);
 
   if (nome.length < 2 || !EMAIL_REGEX.test(email) || endereco.length < 4) {
@@ -177,8 +190,14 @@ exports.handler = async (event) => {
     } catch (_) {}
 
     if (!response.ok || !checkoutUrl) {
+      const detail =
+        (data && (data.message || data.error || data.detail)) ||
+        (Array.isArray(data?.errors) ? data.errors.map((e) => e.message || String(e)).join("; ") : "");
+      console.error("[InfinitePay /links erro]", response.status, JSON.stringify(data).slice(0, 500));
       return json(502, {
-        error: "Não foi possível gerar o link na InfinitePay. Verifique a InfiniteTag (INFINITEPAY_HANDLE)."
+        error: detail
+          ? `InfinitePay (${response.status}): ${clean(detail, 180)}`
+          : `InfinitePay retornou erro ${response.status}. Confira INFINITEPAY_HANDLE (sem $) e os dados do pedido.`
       });
     }
 
