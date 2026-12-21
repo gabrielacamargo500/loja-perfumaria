@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Rosalie — Parfumerie de Jardin</title>
+  <meta name="description" content="Fragrâncias artesanais inspiradas nos jardins de Versalhes, tardes de chá em porcelana e contos de primavera.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Cabeçalho -->
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a href="#topo" class="brand" aria-label="Início Maison Rosalie">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="28" height="28" fill="none">
+            <circle cx="20" cy="20" r="18" stroke="#C9A25E" stroke-width="1.2"/>
+            <circle cx="20" cy="20" r="14" stroke="#E8CFD4" stroke-width="1" stroke-dasharray="2 2.5"/>
+            <text x="20" y="25" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="16" fill="#8C4F59">R</text>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong id="brandName">Maison Rosalie</strong>
+          <small id="brandSlogan">Parfumerie de Jardin</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#colecao">Coleção</a>
+        <a href="#familias">Jardim de Notas</a>
+        <a href="#maison">A Maison</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-rose btn-sm" id="openCartBtn" aria-label="Abrir sacola de compras">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+            <path d="M3 6h18"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-label">Sacola</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Banner de retorno do pagamento InfinitePay -->
+    <div class="container" id="paymentReturnWrap" hidden>
+      <div class="payment-return-banner" id="paymentReturnBanner" role="status" aria-live="polite">
+        <div class="return-text">
+          <strong id="returnTitle">Verificando pagamento...</strong>
+          <p id="returnDesc">Consultando a confirmação diretamente na InfinitePay.</p>
+        </div>
+        <button type="button" class="btn btn-soft btn-sm" id="dismissReturnBtn">Fechar</button>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Edição de Primavera · Atelier Botânico</span>
+          <h1>Perfumes que guardam <em>tardes de chá</em> e jardins em flor.</h1>
+          <p class="hero-lead">
+            Fragrâncias delicadas nascidas entre porcelana dourada, pétalas de rosa,
+            morangos silvestres e colares de pérolas — criadas para vestir como um vestido de renda leve.
+          </p>
+          <div class="hero-ctas">
+            <a href="#colecao" class="btn btn-rose btn-lg">Explorar a Coleção</a>
+            <a href="#familias" class="btn btn-outline btn-lg">Jardim de Notas</a>
+          </div>
+          <p class="hero-whisper">
+            Use o cupom <strong id="heroCouponText">PRINCESA10</strong> para <span id="heroCouponPct">10%</span> de cortesia · Checkout seguro via <strong>InfinitePay</strong>
+          </p>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="arch-card">
+            <div class="arch-inner" id="heroFeaturedCard">
+              <!-- Preenchido via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa de cortesias -->
+    <section class="courtesies" aria-label="Cortesias da Maison">
+      <div class="container courtesies-grid">
+        <div class="courtesy-item">
+          <span class="courtesy-icon" aria-hidden="true">✿</span>
+          <div>
+            <strong>Frete de cortesia</strong>
+            <small id="perkFreteText">Acima de R$ 299,00</small>
+          </div>
+        </div>
+        <div class="courtesy-item">
+          <span class="courtesy-icon" aria-hidden="true">❦</span>
+          <div>
+            <strong>Embalagem em fita</strong>
+            <small>Laço de cetim e cartão perfumado</small>
+          </div>
+        </div>
+        <div class="courtesy-item">
+          <span class="courtesy-icon" aria-hidden="true">✧</span>
+          <div>
+            <strong>Pagamento seguro</strong>
+            <small>Pix e cartão via InfinitePay</small>
+          </div>
+        </div>
+        <div class="courtesy-item">
+          <span class="courtesy-icon" aria-hidden="true">♛</span>
+          <div>
+            <strong>Frascos de coleção</strong>
+            <small>Inspirados em alta joalheria</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coleção -->
+    <section class="catalog-section" id="colecao">
+      <div class="container">
+        <div class="section-heading-centered">
+          <span class="eyebrow">A Coleção</span>
+          <h2>Frascos do nosso jardim</h2>
+          <img src="assets/ornamento.svg" alt="" class="ornament" aria-hidden="true">
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="filter-bar" role="tablist" aria-label="Filtrar por família olfativa" id="filterBar">
+            <button type="button" class="filter-pill active" data-category="Todos" role="tab" aria-selected="true">Todos</button>
+            <button type="button" class="filter-pill" data-category="Floral" role="tab" aria-selected="false">Floral</button>
+            <button type="button" class="filter-pill" data-category="Frutado" role="tab" aria-selected="false">Frutado</button>
+            <button type="button" class="filter-pill" data-category="Herbal" role="tab" aria-selected="false">Herbal</button>
+            <button type="button" class="filter-pill" data-category="Gourmand" role="tab" aria-selected="false">Gourmand</button>
+          </div>
+
+          <div class="toolbar-right">
+            <label class="search-wrap" aria-label="Buscar perfume">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input type="search" id="searchInput" placeholder="Buscar perfume ou nota...">
+            </label>
+            <select id="sortSelect" class="field-select" aria-label="Ordenar perfumes">
+              <option value="featured">Destaques</option>
+              <option value="price-asc">Menor preço</option>
+              <option value="price-desc">Maior preço</option>
+              <option value="name-asc">Nome A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Cards inseridos via app.js -->
+        </div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <p>Nenhuma fragrância encontrada para esta busca.</p>
+          <button type="button" class="btn btn-rose btn-sm" id="clearFiltersBtn">Limpar filtros</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jardim de Notas / Famílias Olfativas -->
+    <section class="families-section" id="familias">
+      <div class="container">
+        <div class="section-heading-centered">
+          <span class="eyebrow">Atmosferas</span>
+          <h2>Passeie por família olfativa</h2>
+          <img src="assets/ornamento.svg" alt="" class="ornament" aria-hidden="true">
+        </div>
+
+        <div class="families-grid">
+          <button type="button" class="family-card fam-floral" data-family="Floral">
+            <span class="fam-roman">I</span>
+            <h3>Floral</h3>
+            <p>Rosa de Damasco, peônia e íris empoada de salão antigo</p>
+            <span class="fam-cta">Ver frascos →</span>
+          </button>
+          <button type="button" class="family-card fam-frutado" data-family="Frutado">
+            <span class="fam-roman">II</span>
+            <h3>Frutado</h3>
+            <p>Morangos silvestres na cesta e flores brancas ao sol</p>
+            <span class="fam-cta">Ver frascos →</span>
+          </button>
+          <button type="button" class="family-card fam-herbal" data-family="Herbal">
+            <span class="fam-roman">III</span>
+            <h3>Herbal</h3>
+            <p>Lírio-do-vale, camomila e orvalho de manhã no campo</p>
+            <span class="fam-cta">Ver frascos →</span>
+          </button>
+          <button type="button" class="family-card fam-gourmand" data-family="Gourmand">
+            <span class="fam-roman">IV</span>
+            <h3>Gourmand</h3>
+            <p>Leite de arroz, baunilha suave e pérolas de seda</p>
+            <span class="fam-cta">Ver frascos →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- A Maison -->
+    <section class="maison-section" id="maison">
+      <div class="container">
+        <div class="maison-frame">
+          <div class="maison-copy">
+            <span class="eyebrow">A Maison</span>
+            <h2>Pequenos rituais guardados em cristal.</h2>
+            <p>
+              Cada frasco da <strong>Maison Rosalie</strong> nasce como uma pequena joia de
+              penteadeira: pétalas selecionadas, essências delicadas e embalagens finalizadas
+              à mão com laço de cetim. Um convite para desacelerar, perfumar a tarde e colecionar memórias.
+            </p>
+            <div class="maison-actions">
+              <a href="#colecao" class="btn btn-rose">Escolher meu perfume</a>
+              <a href="#familias" class="btn btn-outline">Conhecer as notas</a>
+            </div>
+          </div>
+
+          <div class="maison-pillars">
+            <div class="pillar">
+              <span class="pillar-num">I</span>
+              <div>
+                <strong>Inspiração de alta joalheria</strong>
+                <small>Frascos esculpidos como gemas, pérolas e filigranas douradas.</small>
+              </div>
+            </div>
+            <div class="pillar">
+              <span class="pillar-num">II</span>
+              <div>
+                <strong>Essências botânicas delicadas</strong>
+                <small>Fórmulas pensadas para deixar um rastro suave, elegante e duradouro.</small>
+              </div>
+            </div>
+            <div class="pillar">
+              <span class="pillar-num">III</span>
+              <div>
+                <strong>Compra tranquila e protegida</strong>
+                <small>Pagamento via Pix ou cartão diretamente no ambiente seguro da InfinitePay.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand" id="footerBrandName">Maison Rosalie</strong>
+        <p class="footer-note">Parfumerie de Jardin · Fragrâncias artesanais e atemporais.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#colecao">Coleção</a>
+        <a href="#familias">Jardim de Notas</a>
+        <a href="#maison">A Maison</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <!-- Sacola lateral -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Sacola de compras" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h3>Sua Sacola</h3>
+        <small id="cartSubtitle">0 itens selecionados</small>
+      </div>
+      <button type="button" class="close-circle" id="closeCartBtn" aria-label="Fechar sacola">✕</button>
+    </div>
+
+    <div class="shipping-meter">
+      <p id="shippingMessage">Frete de cortesia acima de <strong>R$ 299,00</strong>.</p>
+      <div class="meter-track">
+        <div class="meter-fill" id="shippingBarFill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer">
+      <form class="coupon-row" id="couponForm">
+        <input type="text" id="couponInput" placeholder="Cupom (ex: PRINCESA10)" aria-label="Código do cupom" maxlength="24">
+        <button type="submit" class="btn btn-outline btn-sm">Aplicar</button>
+      </form>
+      <p class="coupon-feedback" id="couponFeedback" aria-live="polite"></p>
+
+      <div class="cart-totals">
+        <div class="total-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">R$ 0,00</span>
+        </div>
+        <div class="total-row discount-row" id="discountRow" hidden>
+          <span>Cortesia cupom</span>
+          <span id="cartDiscount">- R$ 0,00</span>
+        </div>
+        <div class="total-row">
+          <span>Frete</span>
+          <span id="cartShipping">R$ 0,00</span>
+        </div>
+        <div class="total-row grand-total">
+          <span>Total</span>
+          <span id="cartTotal">R$ 0,00</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-rose btn-block" id="openCheckoutBtn">Ir para Pagamento</button>
+      <small class="cart-security-note">Pagamento processado com segurança pela InfinitePay.</small>
+    </div>
+  </aside>
+
+  <!-- Modal de Detalhes -->
+  <div class="modal-wrap" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailName" hidden>
+    <div class="modal-panel detail-panel">
+      <button type="button" class="close-circle modal-close" data-close-modal="detailModal" aria-label="Fechar detalhes">✕</button>
+      <div class="detail-body" id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- Modal de Checkout Seguro (InfinitePay) -->
+  <div class="modal-wrap" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" hidden>
+    <div class="modal-panel checkout-panel">
+      <button type="button" class="close-circle modal-close" data-close-modal="checkoutModal" aria-label="Fechar checkout">✕</button>
+      <div class="modal-scroll">
+        <form id="checkoutForm" class="elegant-form">
+          <span class="eyebrow">Checkout Seguro</span>
+          <h3 id="checkoutTitle">Finalizar pedido</h3>
+          <p class="modal-sub">O pagamento via Pix ou cartão ocorre diretamente na página oficial da <strong>InfinitePay</strong>.</p>
+
+          <div class="form-grid-2">
+            <label>
+              Nome completo
+              <input type="text" name="nome" required minlength="2" maxlength="80" placeholder="Ex: Rosalie Duarte" autocomplete="name">
+            </label>
+            <label>
+              E-mail
+              <input type="email" name="email" required maxlength="120" placeholder="voce@exemplo.com" autocomplete="email">
+            </label>
+          </div>
+
+          <div class="form-grid-2">
+            <label>
+              Telefone
+              <input type="tel" name="telefone" maxlength="20" placeholder="(11) 99999-9999" autocomplete="tel">
+            </label>
+            <label>
+              CEP
+              <input type="text" name="cep" maxlength="10" placeholder="00000-000" autocomplete="postal-code">
+            </label>
+          </div>
+
+          <label>
+            Endereço de entrega
+            <input type="text" name="endereco" required minlength="4" maxlength="140" placeholder="Rua, número e complemento" autocomplete="street-address">
+          </label>
+
+          <div class="checkout-summary" id="checkoutSummary"></div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline" data-close-modal="checkoutModal">Voltar</button>
+            <button type="submit" class="btn btn-rose" id="submitCheckoutBtn">Pagar com InfinitePay</button>
+          </div>
+          <p class="form-error" id="checkoutError" role="alert" hidden></p>
+        </form>
+
+        <div class="checkout-result" id="orderResult" hidden>
+          <div class="result-crest" id="orderStatusIcon" aria-hidden="true">⏳</div>
+          <span class="status-pill" id="orderStatusBadge">Aguardando pagamento</span>
+          <h3 id="orderStatusTitle">Pedido preparado</h3>
+          <p class="result-code">Referência: <strong id="orderCode">MR-...</strong></p>
+          <div id="orderResultBox" class="result-box"></div>
+          <p class="modal-sub" id="orderResultNote"></p>
+          <div class="modal-actions centered">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-rose" id="infinitePayBtn" hidden>Abrir InfinitePay</a>
+            <button type="button" class="btn btn-outline" data-close-modal="checkoutModal">Fechar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="produtos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
